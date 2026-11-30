@@ -7,11 +7,11 @@
 #include "binari.h"
 
 int main() {
-    char namaFile[100]; // menyimpan nama file
-    char cari[100]; // menampung kata yang dicari
+    char namaFile[100]; 
+    char cari[100];
     int pilihan = 0;  
-    int n; // jumlah data n yang mau ditampilin
-    int sudahSimpan = 0; // penanda apakah data sudah disimpan ke file binari atau belum, 0 belum, 1 udah dibaca
+    int n; 
+    int sudahSimpan = 0; 
 
     printf("Masukkan nama file input (txt): ");
     scanf("%s", namaFile);

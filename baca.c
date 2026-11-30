@@ -12,7 +12,7 @@ void prosesBaris(char *teks) {
     char *token = strtok(teks, " \t\n");
 
     while (token != NULL) {
-        /* kata yang terlalu panjang dilewati */
+        // kata yang terlalu panjang dilewati 
         if (strlen(token) < PANJANGMAX) {
             bersihkan(token, bersih);
             if (strlen(bersih) >= 4) {
@@ -23,7 +23,7 @@ void prosesBaris(char *teks) {
     }
 }
 
-/* baca file baris per baris, ambil yang di dalam <body> saja */
+// baca file baris per baris, ambil yang di dalam <body> saja 
 int bacaFile(char *namaFile) {
     FILE *f = fopen(namaFile, "r");
     char *mulai; // pointer ke awal teks yang mau dibaca
@@ -38,9 +38,9 @@ int bacaFile(char *namaFile) {
         mulai = baris;
 
         if (dalamBody == 0) {
-            mulai = strstr(baris, "<body>"); // strstr(dibaris_mana, kata_yang_dicari) => mengembalikan pointer ke posisi kata tersebut jika ada, null jika tidak ada
+            mulai = strstr(baris, "<body>"); 
             if (mulai == NULL) {
-                continue;   /* tidak ada body di baris ini */
+                continue;   // tidak ada body di baris ini 
             }
             mulai = mulai + strlen("<body>");
             dalamBody = 1;

@@ -10,9 +10,9 @@ struct Kata {
     int frek;
 };
 
-/* data[0] untuk huruf a, data[1] untuk huruf b, dst */
+// data[0] untuk huruf a, data[1] untuk huruf b, dst 
 extern struct Kata data[26][MAXKATA];
-extern int jumlah[26];     /* banyak kata unik tiap abjad */
+extern int jumlah[26];     // banyak kata unik tiap abjad 
 
 void bersihkan(char *asal, char *hasil);
 void tambahKata(char *kata);

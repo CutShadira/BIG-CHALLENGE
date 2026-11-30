@@ -7,7 +7,7 @@ struct Kata data[26][MAXKATA];
 int jumlah[26];  // array unuk menyimpan banyak kata tiap abjad
 
 
-/* hapus tanda baca dan digit, huruf besar jadi kecil */
+// menghapus tanda baca dan digit dan mengganti huruf besar menjadi kecil
 void bersihkan(char *asal, char *hasil) {
     int j = 0;
     int panjang = strlen(asal);
@@ -23,7 +23,7 @@ void bersihkan(char *asal, char *hasil) {
     hasil[j] = '\0';
 }
 
-/* kalau kata sudah ada, frekuensi ditambah. kalau belum, kata baru dimasukkan */
+// jika kata sudah ada, frekuensi ditambah. kalau belum, kata baru dimasukkan 
 void tambahKata(char *kata) {
     int h = kata[0] - 'a';
     int panjang = strlen(kata);
@@ -42,7 +42,7 @@ void tambahKata(char *kata) {
         return;
     }
     
-    // kalau belum ada, kata baru dimasukkan
+    // jika belum ada, kata baru dimasukkan
     strcpy(data[h][jumlah[h]].kata, kata);
     data[h][jumlah[h]].panjang = panjang;
     data[h][jumlah[h]].frek = 1;

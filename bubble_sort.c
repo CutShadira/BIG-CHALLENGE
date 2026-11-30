@@ -2,22 +2,20 @@
 #include "data.h"
 #include "bubble_sort.h"
 
-
-/* return 1 kalau kata a harus ada di atas kata b */
 int lebihDulu(int h, int a, int b) {
-    /* frekuensi paling besar duluan */
+    // frekuensi paling besar lebih dahulu
     if (data[h][a].frek != data[h][b].frek) {
         return data[h][a].frek > data[h][b].frek;
     }
-    /* kalau frekuensi sama, yang lebih panjang duluan */
+    // frekuensi sama, yang lebih panjang dahulu
     if (data[h][a].panjang != data[h][b].panjang) {
         return data[h][a].panjang > data[h][b].panjang;
     }
-    /* kalau panjang juga sama, urut abjad */
+    // panjang sama, urut sesuai abjad 
     return strcmp(data[h][a].kata, data[h][b].kata) < 0;
 }
 
-/* bubble sort untuk tiap abjad */
+// bubble sort untuk tiap abjad 
 void urutkan() {
     int ada_tukar;
     struct Kata temp;
@@ -34,7 +32,7 @@ void urutkan() {
                     ada_tukar = 1;
                 }
             }
-            /* kalau tidak ada yang ditukar, berarti sudah urut */
+            // apabila tidak ada yang ditukar, berarti sudah urut 
             if (ada_tukar == 0) {
                 break;
             }
