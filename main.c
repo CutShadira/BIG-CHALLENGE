@@ -42,3 +42,4 @@ int main() {
                 printf("Data berhasil disimpan di %s\n", NAMABIN);
             }
         }
+    }
