@@ -4,7 +4,7 @@
 #define NAMABIN "hasil.bin"
 
 int simpanBinari();
-int tampilkan(int n);
-int cariKata(char *cari);
+void tampilkan(int n);
+void cariKata(char *cari);
 
 #endif
