@@ -34,7 +34,7 @@ int simpanBinari() {
 }
 
 // baca file binari, tampilkan maksimum n kata per abjad
-int tampilkan(int n) {
+void tampilkan(int n) {
     FILE *f = fopen(NAMABIN, "rb");
     int total, jml, panjang, frek;
     char huruf;
@@ -74,7 +74,7 @@ int tampilkan(int n) {
 }
 
 // cari kata dalam file binari
-int cariKata(char *cari) {
+void cariKata(char *cari) {
     FILE *f = fopen(NAMABIN, "rb");
     int total, jml, panjang, frek;
     char huruf;
