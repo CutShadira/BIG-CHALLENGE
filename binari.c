@@ -3,7 +3,8 @@
 #include "data.h"
 #include "binari.h"
 
-// simpan ke file binari 
+
+// simpan ke file binari
 int simpanBinari() {
     FILE *f = fopen(NAMABIN, "wb");  // mode write binary
     int total;
@@ -15,7 +16,7 @@ int simpanBinari() {
     }
 
     total = hitungTotal();
-    fwrite(&total, sizeof(int), 1, f);       // header 
+    fwrite(&total, sizeof(int), 1, f);       // header
 
     for (int h = 0; h < 26; h++) {
         huruf = 'a' + h; 
@@ -33,19 +34,19 @@ int simpanBinari() {
     return 1;
 }
 
-// baca file binari, tampilkan maksimum n kata per abjad
+// baca file binari, tampilkan maksimal n kata tiap abjad
 void tampilkan(int n) {
-    FILE *f = fopen(NAMABIN, "rb");
+    FILE *f = fopen(NAMABIN, "rb"); // mode read binary
     int total, jml, panjang, frek;
     char huruf;
     char kata[PANJANGMAX];
 
     if (f == NULL) {
         printf("File %s tidak bisa dibuka\n", NAMABIN);
-        return 0;
+        return;
     }
 
-    fread(&total, sizeof(int), 1, f);       // header
+    fread(&total, sizeof(int), 1, f);
 
     for (int h = 0; h < 26; h++) {
         fread(&huruf, sizeof(char), 1, f);
@@ -58,7 +59,7 @@ void tampilkan(int n) {
             kata[panjang] = '\0';
             fread(&frek, sizeof(int), 1, f);
 
-            if (i < n) {                    // data di file sudah terurut
+            if (i < n) {
                 if (i > 0) {
                     printf(", ");
                 }
@@ -67,13 +68,12 @@ void tampilkan(int n) {
         }
         printf("}\n");
     }
-    printf("Total kata unik: %d\n", total);
 
+    printf("Total kata unik: %d\n", total);
     fclose(f);
-    return 1;
 }
 
-// cari kata dalam file binari
+// cari kata di file binari, tampilkan frekuensi dan peringkatnya 
 void cariKata(char *cari) {
     FILE *f = fopen(NAMABIN, "rb");
     int total, jml, panjang, frek;
@@ -82,7 +82,7 @@ void cariKata(char *cari) {
 
     if (f == NULL) {
         printf("File %s tidak bisa dibuka\n", NAMABIN);
-        return 0;
+        return;
     }
 
     fread(&total, sizeof(int), 1, f);
@@ -100,11 +100,11 @@ void cariKata(char *cari) {
             if (strcmp(kata, cari) == 0) {
                 printf("%s: abjad %c, frekuensi %d, peringkat ke-%d\n", cari, huruf, frek, i + 1);
                 fclose(f);
-                return 1;
+                return;
             }
         }
     }
 
-    printf("\nKata \"%s\" tidak ada dalam data.\n", cari);
+    printf("Kata %s tidak ada\n", cari);
     fclose(f);
 }
