@@ -3,7 +3,6 @@
 #include "data.h"
 #include "binari.h"
 
-
 // simpan ke file binari 
 int simpanBinari() {
     FILE *f = fopen(NAMABIN, "wb");  // mode write binary
@@ -48,7 +47,6 @@ int tampilkan(int n) {
 
     fread(&total, sizeof(int), 1, f);       // header
 
-    printf("\n");
     for (int h = 0; h < 26; h++) {
         fread(&huruf, sizeof(char), 1, f);
         fread(&jml, sizeof(int), 1, f);
@@ -75,7 +73,7 @@ int tampilkan(int n) {
     return 1;
 }
 
-// baca file binari, cari kata, tampilkan abjad, frekuensi, dan peringkat
+// cari kata dalam file binari
 int cariKata(char *cari) {
     FILE *f = fopen(NAMABIN, "rb");
     int total, jml, panjang, frek;
@@ -100,8 +98,7 @@ int cariKata(char *cari) {
             fread(&frek, sizeof(int), 1, f);
 
             if (strcmp(kata, cari) == 0) {
-                printf("\n%s: abjad %c, frekuensi %d, peringkat ke-%d\n",
-                       kata, huruf, frek, i + 1);
+                printf("%s: abjad %c, frekuensi %d, peringkat ke-%d\n", cari, huruf, frek, i + 1);
                 fclose(f);
                 return 1;
             }
@@ -110,5 +107,4 @@ int cariKata(char *cari) {
 
     printf("\nKata \"%s\" tidak ada dalam data.\n", cari);
     fclose(f);
-    return 1;
 }
