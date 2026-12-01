@@ -33,7 +33,7 @@ int main() {
         printf("Pilihan : ");
 
         if (scanf("%d", &pilihan) != 1) {
-            break;   // input bukan angka, keluar 
+            break;   
         }
 
         if (pilihan == 1) {
@@ -61,7 +61,7 @@ int main() {
             }
             printf("Masukkan kata yang dicari: ");
             scanf("%99s", cari);
-            // ubah ke huruf kecil dulu 
+            // ubah ke huruf kecil terlebih dahulu
             for (int i = 0; i < strlen(cari); i++) {
                 cari[i] = tolower((unsigned char)cari[i]);
             }

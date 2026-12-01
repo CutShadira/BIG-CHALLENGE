@@ -6,7 +6,7 @@
 
 // simpan ke file binari
 int simpanBinari() {
-    FILE *f = fopen(NAMABIN, "wb");  // mode write binary
+    FILE *f = fopen(NAMABIN, "wb");  
     int total;
     char huruf;
 
@@ -36,7 +36,7 @@ int simpanBinari() {
 
 // baca file binari, tampilkan maksimal n kata tiap abjad
 void tampilkan(int n) {
-    FILE *f = fopen(NAMABIN, "rb"); // mode read binary
+    FILE *f = fopen(NAMABIN, "rb"); 
     int total, jml, panjang, frek;
     char huruf;
     char kata[PANJANGMAX];
@@ -73,7 +73,7 @@ void tampilkan(int n) {
     fclose(f);
 }
 
-// cari kata di file binari, tampilkan frekuensi dan peringkatnya 
+// cari kata di file binari dan tampilkan frekuensi beserta peringkatnya 
 void cariKata(char *cari) {
     FILE *f = fopen(NAMABIN, "rb");
     int total, jml, panjang, frek;
