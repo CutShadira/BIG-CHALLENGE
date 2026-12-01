@@ -5,6 +5,8 @@
 #include "baca.h"
 #include "bubble_sort.h"
 #include "binari.h"
+#include "menu_pilihan.h"
+#include "tampil_cari.h"
 
 int main() {
     char namaFile[100]; 
@@ -43,3 +45,4 @@ int main() {
             }
         }
     }
+}
