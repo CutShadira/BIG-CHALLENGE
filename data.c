@@ -9,20 +9,24 @@ int jumlah[26];  // array unuk menyimpan banyak kata tiap abjad
 
 // menghapus tanda baca dan digit dan mengganti huruf besar menjadi kecil
 void bersihkan(char *asal, char *hasil) {
-    int j = 0;
-    int panjang = strlen(asal);
+   int j = 0;
 
+    for (int i = 0; asal[i] != '\0'; i++) {
+        unsigned char c = (unsigned char)asal[i];
 
-    // dibersihkan dari angka
-    for (int i = 0; i < panjang; i++) {
-        if (isalpha(asal[i])) {
-            hasil[j] = tolower(asal[i]);
+        if (isalpha(c)) {
+            hasil[j] = (char)tolower(c);
             j++;
         }
+        else if (ispunct(c)) {
+            hasil[j] = ' ';
+            j++;
+        }
+        // digit diabaikan
     }
+
     hasil[j] = '\0';
 }
-
 // jika kata sudah ada, frekuensi ditambah. kalau belum, kata baru dimasukkan 
 void tambahKata(char *kata) {
     int h = kata[0] - 'a';

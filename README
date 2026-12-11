@@ -1,0 +1,2 @@
+Compile Program : 
+gcc -Wall main.c baca.c data.c bubble_sort.c binari.c -o bigchallenge

@@ -10,16 +10,36 @@ char bersih[PANJANGMAX];   // variable penampungan untuk kata yang bersih
 // ditokenisasi, 
 void prosesBaris(char *teks) {
     char *token = strtok(teks, " \t\n");
-
+    
     while (token != NULL) {
-        // kata yang terlalu panjang dilewati 
         if (strlen(token) < PANJANGMAX) {
             bersihkan(token, bersih);
-            if (strlen(bersih) >= 4) {
-                tambahKata(bersih);
+
+            int i = 0;
+
+            while (bersih[i] != '\0') {
+                while (bersih[i] == ' ') {
+                    i++;
+                }
+
+                char kata[PANJANGMAX];
+                int j = 0;
+
+                while (bersih[i] != '\0' && bersih[i] != ' ') {
+                    kata[j] = bersih[i];
+                    j++;
+                    i++;
+                }
+
+                kata[j] = '\0';
+
+                if (strlen(kata) >= 4) {
+                    tambahKata(kata);
+                }
             }
         }
-        token = strtok(NULL, " \t\n"); // lanjut ke token selanjutnya
+
+        token = strtok(NULL, " \t\n");
     }
 }
 
